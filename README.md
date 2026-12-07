@@ -21,3 +21,8 @@ Uncomment the `2053` port mapping in `3x-ui/compose.yml`, then configure the fol
 
 Once done, do not forget to comment out port mapping again.
 
+# Caveats
+Newer versions of xray-core require a TLS fingerprint to support ML-KEM. This may cause compatibility issues with older clients.
+
+If you experience this issue, pin the xray-core version to *v26.6.27* in the 3x-ui panel.
+

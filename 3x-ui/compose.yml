@@ -4,7 +4,7 @@ services:
     container_name: 3x-ui
     restart: unless-stopped
     networks:
-      - default
+      - 3x-ui
       - traefik
     volumes:
       - ./data:/etc/x-ui/
@@ -31,6 +31,11 @@ services:
       - "traefik.http.services.3x-ui-sub.loadbalancer.server.port=2096"
 
 networks:
+  3x-ui:
+    name: 3x-ui
+    driver: bridge
+    driver_opts:
+      com.docker.network.host_ipv4: "${OUTBOUND_IP}"
   traefik:
     external: true
 
